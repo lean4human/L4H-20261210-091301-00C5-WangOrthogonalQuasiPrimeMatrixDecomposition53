@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the scalar field $K$ be either $\\mathbb{R}$ or $\\mathbb{C}$, with $A^*$ denoting transpose or conjugate transpose, respectively.",
+      "id": "scalar-fields",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  wang53Conjecture ℝ ∧ wang53Conjecture ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $m\\times n$ matrix is **semi-prime** if $\\min(m,n)$ is prime.",
+      "id": "semi-prime",
+      "lean_fragment": "def wang53SemiPrime (m n : ℕ) : Prop :=\n  Nat.Prime (min m n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $A\\in K^{m\\times n}$, define its left inverse condition to mean that $m\\le n$ and there is a matrix $B\\in K^{m\\times m}$ such that $BA=[I_m\\;0]$.",
+      "id": "padded-left-inverse",
+      "lean_fragment": "def wang53LeftInverse {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  m ≤ n ∧ ∃ B : Matrix (Fin m) (Fin m) K,\n    B * A = (fun i j => if i.val = j.val then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its right inverse condition to mean that $n\\le m$ and there is a matrix $C\\in K^{n\\times n}$ such that $AC=\\begin{pmatrix}I_n\\\\0\\end{pmatrix}$.",
+      "id": "padded-right-inverse",
+      "lean_fragment": "def wang53RightInverse {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  n ≤ m ∧ ∃ C : Matrix (Fin n) (Fin n) K,\n    A * C = (fun i j => if i.val = j.val then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $A$ is **quasi-invertible** if exactly one of these two conditions holds.",
+      "id": "exclusive-invertibility",
+      "lean_fragment": "def wang53QuasiInvertible {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  (wang53LeftInverse A ∧ ¬ wang53RightInverse A) ∨\n    (wang53RightInverse A ∧ ¬ wang53LeftInverse A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix is **quasi-prime** if it is a product of two quasi-invertible semi-prime matrices.",
+      "id": "quasi-prime-factorization",
+      "lean_fragment": "def wang53QuasiPrime {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  ∃ k : ℕ, ∃ U : Matrix (Fin m) (Fin k) K, ∃ V : Matrix (Fin k) (Fin n) K,\n    wang53SemiPrime m k ∧ wang53SemiPrime k n ∧\n    wang53QuasiInvertible U ∧ wang53QuasiInvertible V ∧ U * V = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two square matrices $X,Y$ of the same order are orthogonal if $XY^*=X^*Y=0$.",
+      "id": "two-adjoint-products",
+      "lean_fragment": "        X * Y.conjTranspose = 0 ∧ X.conjTranspose * Y = 0 ∧ X + Y = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether, for each of these scalar fields, every $n\\times n$ matrix $A$ with even natural number $n>2$ can be expressed as $A=X+Y$, where $X$ and $Y$ are orthogonal quasi-prime matrices.",
+      "id": "positive-decomposition",
+      "lean_fragment": "def wang53Conjecture (K : Type) [Field K] [StarRing K] : Prop :=\n  ∀ n : ℕ, Even n → 2 < n →\n    ∀ A : Matrix (Fin n) (Fin n) K,\n      ∃ X Y : Matrix (Fin n) (Fin n) K,\n        wang53QuasiPrime X ∧ wang53QuasiPrime Y ∧\n        X * Y.conjTranspose = 0 ∧ X.conjTranspose * Y = 0 ∧ X + Y = A\n\ndef wishpool_target_prop : Prop :=\n  wang53Conjecture ℝ ∧ wang53Conjecture ℂ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-175c2008c1e9ac0fc7429894a9de0f63e185feea",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the positive universal decomposition over the real and complex fields, with each summand choosing compatible factors independently and satisfying both adjoint equations together with the other summand.",
+      "credit": "Haoming Wang posed Conjecture 5.3 in arXiv:2408.00627v1, Section 5, printed page 8. The fixed TrureTuring archive attributes the order-four rank-one candidate to GitHub user loning and records a later disproof.",
+      "motivation": "The conjecture asks whether each square matrix of even order greater than two is an orthogonal sum of two matrices whose factors have prime smaller dimensions and satisfy the printed padded inverse conditions.",
+      "statement": "Let the scalar field $K$ be either $\\mathbb{R}$ or $\\mathbb{C}$, with $A^*$ denoting transpose or conjugate transpose, respectively. An $m\\times n$ matrix is **semi-prime** if $\\min(m,n)$ is prime. For $A\\in K^{m\\times n}$, define its left inverse condition to mean that $m\\le n$ and there is a matrix $B\\in K^{m\\times m}$ such that $BA=[I_m\\;0]$. Define its right inverse condition to mean that $n\\le m$ and there is a matrix $C\\in K^{n\\times n}$ such that $AC=\\begin{pmatrix}I_n\\\\0\\end{pmatrix}$. The matrix $A$ is **quasi-invertible** if exactly one of these two conditions holds. A matrix is **quasi-prime** if it is a product of two quasi-invertible semi-prime matrices. Two square matrices $X,Y$ of the same order are orthogonal if $XY^*=X^*Y=0$.\n\nDetermine whether, for each of these scalar fields, every $n\\times n$ matrix $A$ with even natural number $n>2$ can be expressed as $A=X+Y$, where $X$ and $Y$ are orthogonal quasi-prime matrices.",
+      "title": "Haoming Wang's Conjecture 5.3 on orthogonal quasi-prime matrix decomposition"
+    },
+    "zh": {
+      "contribution": "Lean 目标分别对实数域和复数域陈述正向全称猜想。两个加数各自选择拟素分解，并共同满足两个伴随乘积为零以及和等于原矩阵。",
+      "credit": "Haoming Wang 在 arXiv:2408.00627v1 第 5 节印刷第 8 页提出猜想 5.3。固定 TrureTuring 档案把四阶秩一反例候选归于 GitHub 用户 loning，并登记了后续否证。",
+      "motivation": "猜想询问每个大于二的偶数阶方阵是否能分解为两个互相正交的拟素矩阵之和。拟素矩阵的因子由素数维数条件和论文印出的补零逆条件约束。",
+      "statement": "取标量域 $K$ 为 $\\mathbb{R}$ 或 $\\mathbb{C}$，此时 $A^*$ 分别表示转置或共轭转置。若 $\\min(m,n)$ 为素数，则称 $m\\times n$ 矩阵为**半素矩阵**。对于 $A\\in K^{m\\times n}$，若 $m\\le n$ 且存在 $B\\in K^{m\\times m}$ 使得 $BA=[I_m\\;0]$，则称其满足左逆条件。若 $n\\le m$ 且存在 $C\\in K^{n\\times n}$ 使得 $AC=\\begin{pmatrix}I_n\\\\0\\end{pmatrix}$，则称其满足右逆条件。恰好满足上述两个条件中的一个的矩阵称为**拟可逆矩阵**。若矩阵可表示为两个拟可逆半素矩阵的乘积，则称为**拟素矩阵**。同阶方阵 $X,Y$ 正交是指 $XY^*=X^*Y=0$。\n\n问对于上述两个标量域中的每一个，是否对所有大于 $2$ 的偶自然数 $n$ 及每个 $n\\times n$ 矩阵 $A$，均可将 $A$ 表示为 $A=X+Y$，其中 $X,Y$ 是互相正交的拟素矩阵？",
+      "title": "Haoming Wang 猜想 5.3：正交拟素矩阵分解"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091301-00C5-WangOrthogonalQuasiPrimeMatrixDecomposition53",
+  "review_scope": {
+    "boundary_cases": "Order four is included and is the first eligible order. The padded inverse equations reduce to square equations at equal dimensions, and the semi-prime test rules out a minimum dimension of zero or one.",
+    "correspondence": {
+      "conclusion": "At every allowed input the positive conjecture requires two quasi-prime matrices X and Y of the same order, both adjoint products zero, and X + Y = A.",
+      "correspondence": "Finite index values implement the literal placement of the identity and zero blocks. The two occurrences of wang53QuasiPrime quantify their intermediate sizes separately. The final conjunction preserves the complete assertion for each field.",
+      "definitions": "Definition 5.1, the intermediate padded inverse paragraph, Definition 5.2 and the orthogonality sentence supply the semi-prime, exclusive quasi-invertible, quasi-prime and adjoint-product conditions.",
+      "hypotheses": "The order is an even natural number greater than two, and A ranges over all square matrices at that order in the selected real and complex scalar fields.",
+      "reviewer": "site-review-tddCCq0Vx4UjxatLQLgJDlUOB6ixokbr99RWxaUktNk",
+      "scope": "The preprint leaves the field implicit. The frozen manuscript explicitly selects the real and complex adjoint interpretations. The claimed equivalence in Theorem 5.7 and the independent Conjectures 5.8 and 5.9 have their own source locations.",
+      "source_statement": "Haoming Wang's Conjecture 5.3, arXiv:2408.00627v1, Section 5, printed page 8, asks for an orthogonal quasi-prime decomposition of every square matrix of even natural order greater than two."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the matrix predicates locally. Its proposition uses natural number primality and parity, finite matrix multiplication, matrix addition, zero and conjugate transpose.",
+    "domains": "Matrix dimensions are natural numbers, represented by Fin row and column index types. Scalars are fixed to the real and complex fields in the final proposition.",
+    "nonvacuity": "Both fields admit matrices of order four, and the universal statement includes the zero, identity and rank-one matrices at that order.",
+    "preparer": "site-publication-175c2008c1e9ac0fc7429894a9de0f63e185feea",
+    "reviewer": "site-review-tddCCq0Vx4UjxatLQLgJDlUOB6ixokbr99RWxaUktNk",
+    "source_sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5",
+    "target_digest": "47129bc29f4274260f24718423dc84af92d2e28f4b67425e05cb104f4b2d6559"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoming Wang"
+    ],
+    "locator": "§5, printed p. 8 (PDF page 8), Definition 5.1, the rectangular inverse paragraph, Definition 5.2, the orthogonality definition, and Conjecture 5.3.",
+    "path": "README.md",
+    "prior_credit": "Haoming Wang posed Conjecture 5.3 in the 2024 preprint and asserted an equivalence with binary Goldbach in Theorem 5.7. The TrureTuring archive attributes the order-four rank-one candidate to GitHub user loning and documents a full disproof of the literal padded-identity formulation. The registered standalone Lean source is in TrureTuring PR #37276, as recorded in the fixed problem archive. The cited written argument covers both real and complex matrices.",
+    "revision": "175c2008c1e9ac0fc7429894a9de0f63e185feea",
+    "sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5"
+  },
+  "source_digest": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5",
+  "sources": {
+    "README.md": {
+      "sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wang53LeftInverse {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  m ≤ n ∧ ∃ B : Matrix (Fin m) (Fin m) K,\n    B * A = (fun i j => if i.val = j.val then 1 else 0)\n\ndef wang53RightInverse {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  n ≤ m ∧ ∃ C : Matrix (Fin n) (Fin n) K,\n    A * C = (fun i j => if i.val = j.val then 1 else 0)\n\ndef wang53QuasiInvertible {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  (wang53LeftInverse A ∧ ¬ wang53RightInverse A) ∨\n    (wang53RightInverse A ∧ ¬ wang53LeftInverse A)\n\ndef wang53SemiPrime (m n : ℕ) : Prop :=\n  Nat.Prime (min m n)\n\ndef wang53QuasiPrime {K : Type} [Field K] {m n : ℕ}\n    (A : Matrix (Fin m) (Fin n) K) : Prop :=\n  ∃ k : ℕ, ∃ U : Matrix (Fin m) (Fin k) K, ∃ V : Matrix (Fin k) (Fin n) K,\n    wang53SemiPrime m k ∧ wang53SemiPrime k n ∧\n    wang53QuasiInvertible U ∧ wang53QuasiInvertible V ∧ U * V = A\n\ndef wang53Conjecture (K : Type) [Field K] [StarRing K] : Prop :=\n  ∀ n : ℕ, Even n → 2 < n →\n    ∀ A : Matrix (Fin n) (Fin n) K,\n      ∃ X Y : Matrix (Fin n) (Fin n) K,\n        wang53QuasiPrime X ∧ wang53QuasiPrime Y ∧\n        X * Y.conjTranspose = 0 ∧ X.conjTranspose * Y = 0 ∧ X + Y = A\n\ndef wishpool_target_prop : Prop :=\n  wang53Conjecture ℝ ∧ wang53Conjecture ℂ\n",
+    "state": "preparing",
+    "target_digest": "47129bc29f4274260f24718423dc84af92d2e28f4b67425e05cb104f4b2d6559"
+  },
+  "target_id": "proposition"
+}

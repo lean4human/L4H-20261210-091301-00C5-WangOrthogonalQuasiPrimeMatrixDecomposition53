@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real specialization uses the identity scalar star, and the complex specialization applies conjugation to every transposed entry.",
+      "clause": "scalar-fields",
+      "conclusion": "Both conjuncts must hold for a proof of wishpool_target_prop, and a counterexample in either conjunct suffices for its negation.",
+      "definitions": "Matrix.conjTranspose uses the scalar star, giving transpose over the reals and conjugate transpose over the complexes.",
+      "dependencies": "The concrete field and star structures and matrix conjugate transpose are supplied by Mathlib.",
+      "hypotheses": "The field and star instances are those of Mathlib for the two concrete fields stated in the frozen manuscript.",
+      "nonvacuity": "Both scalar fields have order-four matrices, including the zero and identity matrices, so the matrix domain has concrete instances.",
+      "quantifiers": "The final conjunction requires the complete universally quantified matrix assertion in each of the two scalar fields.",
+      "scope_and_credit": "Wang leaves the scalar field implicit in Section 5. Covering the real and complex interpretations is a scope decision stated in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A smaller dimension of zero or one fails primality, and a smaller dimension of two satisfies it.",
+      "clause": "semi-prime",
+      "conclusion": "A matrix has semi-prime shape exactly when its smaller dimension is prime.",
+      "definitions": "Nat.Prime (min m n) tests ordinary primality of the smaller of the two dimensions, as in Definition 5.1.",
+      "dependencies": "The predicate uses the Mathlib definition Nat.Prime and the minimum on natural numbers.",
+      "hypotheses": "The predicate takes the row and column dimensions and applies uniformly to matrices of that shape.",
+      "nonvacuity": "Dimensions two by four and four by two both have prime minimum two and satisfy this predicate.",
+      "quantifiers": "For any pair of natural dimensions, the semi-prime predicate depends solely on their minimum.",
+      "scope_and_credit": "This corresponds to Haoming Wang's Definition 5.1 on printed page 8 and applies separately to each factor in Definition 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m equals n the padding has width zero, and when m exceeds n the printed identity block cannot fit.",
+      "clause": "padded-left-inverse",
+      "conclusion": "The left inverse condition requires exact matrix equality of B times A with the horizontally padded identity.",
+      "definitions": "The entry test i.val = j.val produces the identity in the first m columns and zero in each of the remaining columns.",
+      "dependencies": "Mathlib matrix multiplication on finite index types gives B times A the same dimensions as A.",
+      "hypotheses": "With m at most n the m by m identity block fits inside the m by n product B times A.",
+      "nonvacuity": "The padded row matrix with m rows and n columns satisfies the condition with B equal to the m by m identity.",
+      "quantifiers": "For a fixed rectangular matrix A, there must exist a square m by m left multiplier B.",
+      "scope_and_credit": "The inverse paragraph between Wang's Definitions 5.1 and 5.2 specifies B, the order of multiplication and the horizontal zero block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n equals m the padding has height zero, and when n exceeds m the printed identity block cannot fit.",
+      "clause": "padded-right-inverse",
+      "conclusion": "The right inverse condition requires exact matrix equality of A times C with the vertically padded identity.",
+      "definitions": "The entry test i.val = j.val produces the identity in the first n rows and zero in each of the remaining rows.",
+      "dependencies": "Mathlib matrix multiplication on finite index types gives A times C the same dimensions as A.",
+      "hypotheses": "With n at most m the n by n identity block fits inside the m by n product A times C.",
+      "nonvacuity": "The padded column matrix with m rows and n columns satisfies the condition with C equal to the n by n identity.",
+      "quantifiers": "For a fixed rectangular matrix A, there must exist a square n by n right multiplier C.",
+      "scope_and_credit": "The inverse paragraph between Wang's Definitions 5.1 and 5.2 specifies C, the order of multiplication and the vertical zero block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a square matrix over a field one square inverse implies the other. Both true and both false fail the exclusive disjunction.",
+      "clause": "exclusive-invertibility",
+      "conclusion": "The resulting predicate holds exactly when one of the padded inverse conditions holds and the other fails.",
+      "definitions": "Each disjunct pairs one padded inverse condition with the negation of the other padded inverse condition.",
+      "dependencies": "This definition uses wang53LeftInverse, wang53RightInverse and ordinary propositional connectives.",
+      "hypotheses": "The left and right inverse predicates inherit their separate size requirements and their square multiplier witnesses.",
+      "nonvacuity": "A two by four padded projection satisfies the left condition and its dimensions rule out the right condition.",
+      "quantifiers": "The two one-sided predicates are evaluated for the same matrix A with its row and column dimensions fixed.",
+      "scope_and_credit": "This implements Wang's wording 'only one-side inverse' together with the preceding description of invertibility when both sides exist.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Intermediate dimensions zero and one fail semi-primality. For composite square order n, k at least n fails because the minimum is n.",
+      "clause": "quasi-prime-factorization",
+      "conclusion": "The existential witnesses certify the quasi-prime predicate by the single ordered ordinary matrix product U times V equaling A.",
+      "definitions": "U has shape m by k and V has shape k by n. Each factor independently satisfies the predicates for its own shape and entries.",
+      "dependencies": "The factorization uses wang53SemiPrime, wang53QuasiInvertible, and Mathlib's matrix product with common Fin k index.",
+      "hypotheses": "Both factors must be semi-prime and quasi-invertible, and each factorization chooses its own intermediate dimension.",
+      "nonvacuity": "At square order four, the leading-coordinate insertion and projection through dimension two satisfy both factors' shape and inverse requirements.",
+      "quantifiers": "For each matrix A there exist a natural intermediate dimension k and two compatible rectangular factors U and V.",
+      "scope_and_credit": "Wang's Definition 5.2 specifies two quasi-invertible semi-prime factors. The separate existential calls for the two summands preserve independent choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The orthogonality equations are defined even for singular summands. Requiring quasi-primality of the summands is a separate conjunct.",
+      "clause": "two-adjoint-products",
+      "conclusion": "The target requires X times the adjoint of Y and the adjoint of X times Y to vanish separately.",
+      "definitions": "Conjugate transpose implements the adjoint, and a chained equality to zero is expanded to two matrix equalities to zero.",
+      "dependencies": "This clause uses Mathlib's conjugate transpose, finite matrix multiplication and zero matrix.",
+      "hypotheses": "X and Y are matrices on the same Fin n row and column index types and share the scalar field.",
+      "nonvacuity": "The orthogonality equations alone can be instantiated with any square X and zero Y, so they express a condition on actual matrix pairs.",
+      "quantifiers": "Both products refer to the same pair of existential summands and the same square order n.",
+      "scope_and_credit": "The sentence immediately above Conjecture 5.3 in Wang's Section 5 defines orthogonality by both products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and two fail the strict lower bound, all odd orders fail the parity condition, and order four is the first included order.",
+      "clause": "positive-decomposition",
+      "conclusion": "The witnesses must be square of order n, quasi-prime and orthogonal, with X plus Y equal to the given matrix A. The target states the positive conjecture.",
+      "definitions": "The two summands each satisfy wang53QuasiPrime, followed by the two adjoint equations from the source orthogonality definition.",
+      "dependencies": "The target uses local definitions of the padded inverse, quasi-invertible, semi-prime and quasi-prime conditions, along with Mathlib parity, matrix operations and scalar star instances.",
+      "hypotheses": "Even n and 2 < n are the only input restrictions on the order. The matrix binder has no rank, symmetry or invertibility condition.",
+      "nonvacuity": "The order-four instance contains every matrix over either scalar field, including zero, rank-one matrices and the identity.",
+      "quantifiers": "For each concrete field, quantify over every natural n satisfying the parity and size conditions and then every matrix A at that order, before choosing X and Y.",
+      "scope_and_credit": "The positive universal assertion is Wang's Conjecture 5.3. Theorem 5.7 is a separate claimed equivalence with binary Goldbach.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "076196c877d427df2c388a0a4fb6489e3e4d27ec4eaef5bcfe3ecc92c1bf8f37",
+  "repository": "lean4human/L4H-20261210-091301-00C5-WangOrthogonalQuasiPrimeMatrixDecomposition53",
+  "reviewer_operation": "site-review-tddCCq0Vx4UjxatLQLgJDlUOB6ixokbr99RWxaUktNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full Conjecture 5.3 sentence together with Definition 5.1, the padded inverse paragraph, Definition 5.2 and the two-product definition of orthogonality on printed page 8. Taken together, the frozen README and Target preserve both padded inverse equations, the exclusive inverse condition, primality of the two smaller factor dimensions, independent factorizations for the summands, both adjoint equations and the universal even-order decomposition. The real and complex scalar interpretations are explicitly documented because the source leaves the scalar field implicit.",
+  "source_digest": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5",
+  "target_id": "proposition"
+}
