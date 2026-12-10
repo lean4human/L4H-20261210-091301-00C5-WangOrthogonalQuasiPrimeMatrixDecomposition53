@@ -24,6 +24,30 @@
           "value": "该问题将矩形矩阵乘积的素数中间维数与偶数阶方阵的正交加法分解联系起来。紧接其后的定理 5.7 声称该分解与二元哥德巴赫猜想等价。"
         }
       },
+      "review": {
+        "boundary_cases": "Order four is included and is the first eligible order. The padded inverse equations reduce to square equations at equal dimensions, and the semi-prime test rules out a minimum dimension of zero or one.",
+        "correspondence": {
+          "conclusion": "At every allowed input the positive conjecture requires two quasi-prime matrices X and Y of the same order, both adjoint products zero, and X + Y = A.",
+          "correspondence": "Finite index values implement the literal placement of the identity and zero blocks. The two occurrences of wang53QuasiPrime quantify their intermediate sizes separately. The final conjunction preserves the complete assertion for each field.",
+          "definitions": "Definition 5.1, the intermediate padded inverse paragraph, Definition 5.2 and the orthogonality sentence supply the semi-prime, exclusive quasi-invertible, quasi-prime and adjoint-product conditions.",
+          "hypotheses": "The order is an even natural number greater than two, and A ranges over all square matrices at that order in the selected real and complex scalar fields.",
+          "reviewer": "site-review-tddCCq0Vx4UjxatLQLgJDlUOB6ixokbr99RWxaUktNk",
+          "scope": "The preprint leaves the field implicit. The frozen manuscript explicitly selects the real and complex adjoint interpretations. The claimed equivalence in Theorem 5.7 and the independent Conjectures 5.8 and 5.9 have their own source locations.",
+          "source_statement": "Haoming Wang's Conjecture 5.3, arXiv:2408.00627v1, Section 5, printed page 8, asks for an orthogonal quasi-prime decomposition of every square matrix of even natural order greater than two."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the matrix predicates locally. Its proposition uses natural number primality and parity, finite matrix multiplication, matrix addition, zero and conjugate transpose.",
+        "domains": "Matrix dimensions are natural numbers, represented by Fin row and column index types. Scalars are fixed to the real and complex fields in the final proposition.",
+        "evidence": {
+          "audit_sha256": "6c14595c7a119f5158c21eb0e0551de8edc3c5a8d9ce5e445573bae0fc70963b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "076196c877d427df2c388a0a4fb6489e3e4d27ec4eaef5bcfe3ecc92c1bf8f37"
+        },
+        "nonvacuity": "Both fields admit matrices of order four, and the universal statement includes the zero, identity and rank-one matrices at that order.",
+        "preparer": "site-publication-175c2008c1e9ac0fc7429894a9de0f63e185feea",
+        "reviewer": "site-review-tddCCq0Vx4UjxatLQLgJDlUOB6ixokbr99RWxaUktNk",
+        "source_sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5",
+        "target_digest": "47129bc29f4274260f24718423dc84af92d2e28f4b67425e05cb104f4b2d6559"
+      },
       "source": {
         "authors": [
           "Haoming Wang"
@@ -34,7 +58,7 @@
         "revision": "175c2008c1e9ac0fc7429894a9de0f63e185feea",
         "sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "47129bc29f4274260f24718423dc84af92d2e28f4b67425e05cb104f4b2d6559"
     }
   }
