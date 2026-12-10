@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091301-00C5-WangOrthogonalQuasiPrimeMatrixDecomposition53",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let the scalar field $K$ be either $\\mathbb{R}$ or $\\mathbb{C}$, with $A^*$ denoting transpose or conjugate transpose, respectively. An $m\\times n$ matrix is **semi-prime** if $\\min(m,n)$ is prime. For $A\\in K^{m\\times n}$, define its left inverse condition to mean that $m\\le n$ and there is a matrix $B\\in K^{m\\times m}$ such that $BA=[I_m\\;0]$. Define its right inverse condition to mean that $n\\le m$ and there is a matrix $C\\in K^{n\\times n}$ such that $AC=\\begin{pmatrix}I_n\\\\0\\end{pmatrix}$. The matrix $A$ is **quasi-invertible** if exactly one of these two conditions holds. A matrix is **quasi-prime** if it is a product of two quasi-invertible semi-prime matrices. Two square matrices $X,Y$ of the same order are orthogonal if $XY^*=X^*Y=0$.\n\nDetermine whether, for each of these scalar fields, every $n\\times n$ matrix $A$ with even natural number $n>2$ can be expressed as $A=X+Y$, where $X$ and $Y$ are orthogonal quasi-prime matrices.",
+          "title": "Haoming Wang's Conjecture 5.3 on orthogonal quasi-prime matrix decomposition",
+          "value": "The question relates prime intermediate dimensions in rectangular matrix products to a proposed orthogonal additive decomposition of every even-order square matrix. The adjacent Theorem 5.7 connects the proposed decomposition to binary Goldbach."
+        },
+        "zh": {
+          "statement": "取标量域 $K$ 为 $\\mathbb{R}$ 或 $\\mathbb{C}$，此时 $A^*$ 分别表示转置或共轭转置。若 $\\min(m,n)$ 为素数，则称 $m\\times n$ 矩阵为**半素矩阵**。对于 $A\\in K^{m\\times n}$，若 $m\\le n$ 且存在 $B\\in K^{m\\times m}$ 使得 $BA=[I_m\\;0]$，则称其满足左逆条件。若 $n\\le m$ 且存在 $C\\in K^{n\\times n}$ 使得 $AC=\\begin{pmatrix}I_n\\\\0\\end{pmatrix}$，则称其满足右逆条件。恰好满足上述两个条件中的一个的矩阵称为**拟可逆矩阵**。若矩阵可表示为两个拟可逆半素矩阵的乘积，则称为**拟素矩阵**。同阶方阵 $X,Y$ 正交是指 $XY^*=X^*Y=0$。\n\n问对于上述两个标量域中的每一个，是否对所有大于 $2$ 的偶自然数 $n$ 及每个 $n\\times n$ 矩阵 $A$，均可将 $A$ 表示为 $A=X+Y$，其中 $X,Y$ 是互相正交的拟素矩阵？",
+          "title": "Haoming Wang 猜想 5.3：正交拟素矩阵分解",
+          "value": "该问题将矩形矩阵乘积的素数中间维数与偶数阶方阵的正交加法分解联系起来。紧接其后的定理 5.7 声称该分解与二元哥德巴赫猜想等价。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haoming Wang"
+        ],
+        "locator": "§5, printed p. 8 (PDF page 8), Definition 5.1, the rectangular inverse paragraph, Definition 5.2, the orthogonality definition, and Conjecture 5.3.",
+        "path": "README.md",
+        "prior_credit": "Haoming Wang posed Conjecture 5.3 in the 2024 preprint and asserted an equivalence with binary Goldbach in Theorem 5.7. The TrureTuring archive attributes the order-four rank-one candidate to GitHub user loning and documents a full disproof of the literal padded-identity formulation. The registered standalone Lean source is in TrureTuring PR #37276, as recorded in the fixed problem archive. The cited written argument covers both real and complex matrices.",
+        "revision": "175c2008c1e9ac0fc7429894a9de0f63e185feea",
+        "sha256": "75bf6b7f417a8152477a4e55599694caee7d358b263b7e1a49a6713460b23ae5"
+      },
+      "state": "preparing",
+      "target_digest": "47129bc29f4274260f24718423dc84af92d2e28f4b67425e05cb104f4b2d6559"
+    }
+  }
 }
